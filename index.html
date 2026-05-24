@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Instagram NGワード・NG行動</title>
+<style>
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+  
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: #f5f7fa;
+    /* 日本語の改行を句読点や単語の切れ目で行うための設定 */
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    line-break: strict;
+  }
+  
+  .utage-ng-container {
+    max-width: 480px;
+    margin: 24px auto;
+    padding: 0 16px;
+    font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
+    color: #333333;
+    line-height: 1.85;
+  }
+  
+  /* メインタイトル */
+  .main-section-title {
+    text-align: center;
+    font-size: 1.35rem;
+    font-weight: bold;
+    color: #2c3e50;
+    margin-bottom: 18px;
+    padding-bottom: 16px;
+    border-bottom: 3px solid #2c3e50;
+    letter-spacing: 0.03em;
+    line-height: 1.5;
+  }
+  
+  .main-section-subtitle {
+    display: block;
+    font-size: 0.85rem;
+    color: #7f8c8d;
+    font-weight: normal;
+    margin-top: 10px;
+  }
+  
+  /* セクション見出し */
+  .section-heading {
+    font-size: 1.15rem;
+    font-weight: bold;
+    color: #2c3e50;
+    margin: 0 0 16px 0;
+    padding-left: 12px;
+    border-left: 5px solid #e74c3c;
+    line-height: 1.5;
+  }
+  
+  .section-heading-green {
+    font-size: 1.15rem;
+    font-weight: bold;
+    color: #2c3e50;
+    margin: 0 0 16px 0;
+    padding-left: 12px;
+    border-left: 5px solid #2ecc71;
+    line-height: 1.5;
+  }
+  
+  /* NGワードカード */
+  .ng-words-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-top: 5px solid #e74c3c;
+    border-radius: 12px;
+    padding: 22px 18px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+    margin-bottom: 26px;
+  }
+  
+  .ng-words-intro {
+    font-size: 0.92rem;
+    color: #555555;
+    margin: 0 0 22px 0;
+    padding-bottom: 18px;
+    border-bottom: 2px dashed #e2e8f0;
+    line-height: 1.8;
+  }
+  
+  .ng-words-cloud {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 10px;
+    justify-content: center;
+    padding: 6px 0 14px 0;
+  }
+  
+  .ng-word-chip {
+    color: #c0392b;
+    background-color: #fdf2f2;
+    border: 2px solid #f5b7b1;
+    font-weight: bold;
+    font-size: 1rem;
+    padding: 8px 18px;
+    border-radius: 30px;
+    display: inline-block;
+    line-height: 1.3;
+    box-shadow: 0 2px 5px rgba(192, 57, 43, 0.08);
+  }
+  
+  .danger-note {
+    text-align: center;
+    font-size: 0.82rem;
+    color: #888888;
+    margin-top: 8px;
+    line-height: 1.7;
+  }
+  
+  /* 使いすぎ警告ボックス */
+  .overuse-warning-box {
+    background: linear-gradient(135deg, #fff5f5 0%, #ffeaea 100%);
+    border: 2px solid #e74c3c;
+    border-radius: 12px;
+    padding: 22px 18px;
+    margin-bottom: 36px;
+    box-shadow: 0 4px 12px rgba(231, 76, 60, 0.1);
+  }
+  
+  .overuse-warning-box h3 {
+    color: #c0392b;
+    font-size: 1.05rem;
+    margin: 0 0 14px 0;
+    line-height: 1.5;
+  }
+  
+  .overuse-warning-box .lead {
+    font-size: 0.92rem;
+    color: #2c3e50;
+    margin: 0 0 16px 0;
+    font-weight: bold;
+    line-height: 1.8;
+  }
+  
+  .overuse-marker {
+    background: linear-gradient(transparent 60%, #ffd0d0 60%);
+    padding: 2px 4px;
+  }
+  
+  /* 使いすぎフロー図 - スマホ縦並び */
+  .overuse-flow {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    margin: 16px 0 12px 0;
+  }
+  
+  .flow-step {
+    background-color: #ffffff;
+    border: 2px solid #f5b7b1;
+    border-radius: 10px;
+    padding: 10px 14px;
+    text-align: center;
+    font-size: 0.88rem;
+    font-weight: bold;
+    color: #c0392b;
+    width: 100%;
+    max-width: 280px;
+    line-height: 1.4;
+  }
+  
+  .flow-step.final {
+    background-color: #c0392b;
+    color: #ffffff;
+    border-color: #c0392b;
+  }
+  
+  .flow-arrow {
+    color: #e74c3c;
+    font-size: 1.3rem;
+    font-weight: bold;
+    line-height: 1;
+  }
+  
+  .overuse-note {
+    font-size: 0.85rem;
+    color: #666666;
+    margin: 14px 0 0 0;
+    text-align: center;
+    line-height: 1.7;
+  }
+  
+  /* NG行動セクション */
+  .ng-action-section {
+    margin-bottom: 36px;
+  }
+  
+  .ng-action-intro {
+    font-size: 0.92rem;
+    color: #555555;
+    margin: 0 0 22px 0;
+    padding: 14px 18px;
+    background-color: #f0faf3;
+    border-left: 4px solid #2ecc71;
+    border-radius: 6px;
+    line-height: 1.8;
+  }
+  
+  /* 図解カード共通 */
+  .diagram-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 20px 16px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+  }
+  
+  .diagram-card-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+    padding-bottom: 14px;
+    border-bottom: 2px dashed #e2e8f0;
+  }
+  
+  .diagram-number {
+    background-color: #2ecc71;
+    color: #ffffff;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+  
+  .diagram-card-title {
+    font-size: 1rem;
+    font-weight: bold;
+    color: #2c3e50;
+    margin: 0;
+    line-height: 1.45;
+  }
+  
+  /* スピード図 */
+  .speed-diagram {
+    background-color: #fafbfc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 14px;
+    margin: 14px 0;
+  }
+  
+  .speed-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 0;
+  }
+  
+  .speed-row + .speed-row {
+    border-top: 1px dashed #e2e8f0;
+  }
+  
+  .speed-icon {
+    font-size: 1.6rem;
+    width: 38px;
+    text-align: center;
+    flex-shrink: 0;
+  }
+  
+  .speed-content {
+    flex: 1;
+  }
+  
+  .speed-title {
+    font-weight: bold;
+    font-size: 0.92rem;
+    margin: 0 0 4px 0;
+    line-height: 1.5;
+  }
+  
+  .speed-title.bad { color: #c0392b; }
+  .speed-title.good { color: #1e7e34; }
+  
+  .speed-detail {
+    font-size: 0.82rem;
+    color: #666666;
+    margin: 0;
+    line-height: 1.6;
+  }
+  
+  /* 1日の上限ボックス */
+  .daily-limit-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 16px 0;
+  }
+  
+  .daily-limit-box {
+    background: linear-gradient(135deg, #fff5f5 0%, #fce4e4 100%);
+    border: 2px solid #f5b7b1;
+    border-radius: 12px;
+    padding: 16px 8px;
+    text-align: center;
+  }
+  
+  .daily-limit-icon {
+    font-size: 1.6rem;
+    margin-bottom: 4px;
+  }
+  
+  .daily-limit-label {
+    font-size: 0.78rem;
+    color: #c0392b;
+    font-weight: bold;
+    margin-bottom: 4px;
+  }
+  
+  .daily-limit-value {
+    font-size: 1rem;
+    font-weight: bold;
+    color: #c0392b;
+    line-height: 1.2;
+  }
+  
+  .daily-limit-number {
+    font-size: 1.9rem;
+    display: inline-block;
+    margin: 0 2px;
+  }
+  
+  .daily-limit-suffix {
+    font-size: 0.82rem;
+    color: #c0392b;
+    font-weight: bold;
+    margin-top: 2px;
+  }
+  
+  /* 削除→アーカイブ */
+  .archive-diagram {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 14px 0;
+  }
+  
+  .archive-option {
+    border-radius: 10px;
+    padding: 14px 8px;
+    text-align: center;
+    border: 2px solid;
+  }
+  
+  .archive-option.delete {
+    background-color: #fdecec;
+    border-color: #f5b7b1;
+  }
+  
+  .archive-option.archive {
+    background-color: #eaf7ee;
+    border-color: #a3d9b1;
+  }
+  
+  .archive-icon-large {
+    font-size: 2rem;
+    margin-bottom: 4px;
+  }
+  
+  .archive-title {
+    font-size: 0.9rem;
+    font-weight: bold;
+    margin: 0 0 6px 0;
+    line-height: 1.4;
+  }
+  
+  .archive-title.delete { color: #c0392b; }
+  .archive-title.archive { color: #1e7e34; }
+  
+  .archive-arrow {
+    font-size: 1.1rem;
+    margin: 4px 0;
+  }
+  
+  .archive-result {
+    font-size: 0.78rem;
+    color: #555555;
+    margin: 0;
+    line-height: 1.5;
+  }
+  
+  .archive-result strong.bad { color: #c0392b; }
+  .archive-result strong.good { color: #1e7e34; }
+  
+  /* コメント吹き出し */
+  .comment-bubbles {
+    margin: 14px 0;
+  }
+  
+  .bubble {
+    border-radius: 16px;
+    padding: 11px 16px;
+    margin: 8px 0;
+    max-width: 88%;
+    font-size: 0.88rem;
+    border: 2px solid;
+    line-height: 1.6;
+  }
+  
+  .bubble.bad {
+    border-color: #f5b7b1;
+    background-color: #fdecec;
+    color: #c0392b;
+    font-weight: bold;
+  }
+  
+  .bubble.good {
+    border-color: #a3d9b1;
+    background-color: #eaf7ee;
+    color: #1e7e34;
+    font-weight: bold;
+    margin-left: auto;
+  }
+  
+  .bubble-label {
+    font-size: 0.7rem;
+    margin-bottom: 4px;
+    opacity: 0.7;
+  }
+  
+  /* DM拡散図 */
+  .dm-diagram {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: 16px 0;
+    flex-wrap: wrap;
+  }
+  
+  .dm-sender {
+    background-color: #c0392b;
+    color: #ffffff;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    flex-shrink: 0;
+  }
+  
+  .dm-arrows {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    font-size: 1rem;
+    color: #e74c3c;
+    line-height: 1;
+  }
+  
+  .dm-receivers {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+    max-width: 160px;
+    justify-content: center;
+  }
+  
+  .dm-receiver {
+    background-color: #ecf0f1;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+  }
+  
+  .dm-spam-label {
+    background-color: #c0392b;
+    color: #ffffff;
+    padding: 4px 12px;
+    border-radius: 18px;
+    font-size: 0.82rem;
+    font-weight: bold;
+    margin-top: 4px;
+  }
+  
+  /* 補足ポイント */
+  .extra-note {
+    font-size: 0.85rem;
+    color: #555555;
+    margin: 12px 0 0 0;
+    padding: 10px 14px;
+    background-color: #f8f9fa;
+    border-radius: 6px;
+    line-height: 1.75;
+  }
+  
+  .extra-note strong {
+    color: #2c3e50;
+  }
+  
+  /* 締めメッセージ */
+  .closing-message {
+    margin-top: 36px;
+    padding: 32px 22px;
+    background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+    border-radius: 16px;
+    text-align: center;
+    box-shadow: 0 8px 24px rgba(44, 62, 80, 0.2);
+  }
+  
+  .closing-icon {
+    font-size: 2.2rem;
+    margin-bottom: 10px;
+  }
+  
+  .closing-main {
+    color: #ffffff;
+    font-size: 1.15rem;
+    font-weight: bold;
+    margin: 0 0 12px 0;
+    letter-spacing: 0.03em;
+    line-height: 1.5;
+  }
+  
+  .closing-sub {
+    color: #ecf0f1;
+    font-size: 0.92rem;
+    margin: 0;
+    line-height: 1.8;
+  }
+  
+  .closing-highlight {
+    color: #ffffff;
+    background: rgba(255,255,255,0.15);
+    padding: 2px 10px;
+    border-radius: 6px;
+    font-weight: bold;
+  }
+</style>
+</head>
+<body>
+
+<div class="utage-ng-container">
+
+  <h1 class="main-section-title">
+    Instagram<br>NGワード・NG行動
+    <span class="main-section-subtitle">〜 アカウントBANを避けるために 〜</span>
+  </h1>
+
+  <h2 class="section-heading">💰 NGワード一覧</h2>
+
+  <div class="ng-words-card">
+    <p class="ng-words-intro">
+      下の言葉は、Instagramが「あやしい投稿」と判断しやすいワードです。リールの台本やキャプションのベースには<strong>なるべく入れないようにしましょう。</strong>
+    </p>
+
+    <div class="ng-words-cloud">
+      <span class="ng-word-chip">お金</span>
+      <span class="ng-word-chip">副業</span>
+      <span class="ng-word-chip">稼げる</span>
+      <span class="ng-word-chip">年収</span>
+      <span class="ng-word-chip">収入</span>
+      <span class="ng-word-chip">簡単</span>
+      <span class="ng-word-chip">自動</span>
+      <span class="ng-word-chip">誰でも</span>
+      <span class="ng-word-chip">初心者</span>
+    </div>
+    <p class="danger-note">※ 組み合わさると危険度UP<br>(例:「誰でも簡単に稼げる」)</p>
+  </div>
+
+  <div class="overuse-warning-box">
+    <h3>🚨 NGワードを使いすぎるとこうなる…</h3>
+    <p class="lead">
+      NGワードを<span class="overuse-marker">何度も繰り返し使うと一気に危険度が上がります</span>。<br>
+      使いすぎると、こんなふうにアカウントが追い込まれていきます。
+    </p>
+
+    <div class="overuse-flow">
+      <div class="flow-step">NGワードを繰り返し使う</div>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-step">InstagramのAIが検知</div>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-step">表示回数が激減<br>(シャドウバン)</div>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-step final">アカウント停止(BAN)</div>
+    </div>
+
+    <p class="overuse-note">
+      <strong>1投稿につき、NGワードは<br>できれば0個・多くても1個まで</strong>を目安に。
+    </p>
+  </div>
+
+  <h2 class="section-heading-green">🚫 NG行動</h2>
+
+  <div class="ng-action-section">
+
+    <p class="ng-action-intro">
+      言葉だけでなく、Instagramでの「使い方」もアカウントの評価に影響します。
+    </p>
+
+    <!-- ① 連打 -->
+    <div class="diagram-card">
+      <div class="diagram-card-header">
+        <div class="diagram-number">1</div>
+        <h3 class="diagram-card-title">短時間に「いいね」「フォロー」を連発する</h3>
+      </div>
+
+      <div class="speed-diagram">
+        <div class="speed-row">
+          <div class="speed-icon">🚀</div>
+          <div class="speed-content">
+            <p class="speed-title bad">NG:短時間に大量のアクション</p>
+            <p class="speed-detail">→ 機械(bot)と判断されてしまう</p>
+          </div>
+        </div>
+        <div class="speed-row">
+          <div class="speed-icon">🐢</div>
+          <div class="speed-content">
+            <p class="speed-title good">OK:1日のペースを守る</p>
+            <p class="speed-detail">→ 自然な使い方として認識される</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="daily-limit-grid">
+        <div class="daily-limit-box">
+          <div class="daily-limit-icon">❤️</div>
+          <div class="daily-limit-label">いいね</div>
+          <div class="daily-limit-value">1日<span class="daily-limit-number">50</span></div>
+          <div class="daily-limit-suffix">まで</div>
+        </div>
+        <div class="daily-limit-box">
+          <div class="daily-limit-icon">👥</div>
+          <div class="daily-limit-label">フォロー</div>
+          <div class="daily-limit-value">1日<span class="daily-limit-number">20</span></div>
+          <div class="daily-limit-suffix">まで</div>
+        </div>
+      </div>
+
+      <p class="extra-note">
+        <strong>💡 ポイント:</strong>手動で押していてもアウト。Instagramは「動きの速さ」と「1日の量」で機械かどうかを判断しています。
+      </p>
+    </div>
+
+    <!-- ② 削除→再投稿 -->
+    <div class="diagram-card">
+      <div class="diagram-card-header">
+        <div class="diagram-number">2</div>
+        <h3 class="diagram-card-title">投稿を消してすぐに上げ直す</h3>
+      </div>
+
+      <div class="archive-diagram">
+        <div class="archive-option delete">
+          <div class="archive-icon-large">🗑️</div>
+          <h4 class="archive-title delete">削除→再投稿</h4>
+          <div class="archive-arrow">⬇️</div>
+          <p class="archive-result">
+            <strong class="bad">重複コンテンツ</strong>として<br>スパム判定される
+          </p>
+        </div>
+        <div class="archive-option archive">
+          <div class="archive-icon-large">📦</div>
+          <h4 class="archive-title archive">アーカイブに入れる</h4>
+          <div class="archive-arrow">⬇️</div>
+          <p class="archive-result">
+            <strong class="good">安全に非表示</strong>にできる<br>後から戻すこともOK
+          </p>
+        </div>
+      </div>
+
+      <p class="extra-note">
+        <strong>💡 アーカイブとは:</strong>投稿を他の人から見えないようにしまっておく機能です。完全に消すわけではないので、後から戻せます。「消したい」と思ったらまずアーカイブを使いましょう。
+      </p>
+    </div>
+
+    <!-- ③ コメント誘導 -->
+    <div class="diagram-card">
+      <div class="diagram-card-header">
+        <div class="diagram-number">3</div>
+        <h3 class="diagram-card-title">コメントへの誘導を過度にする</h3>
+      </div>
+
+      <div class="comment-bubbles">
+        <div class="bubble bad">
+          <div class="bubble-label">NG例</div>
+          「はい」とコメントしてくれた方全員にプレゼント!!絶対コメントしてね!!!
+        </div>
+        <div class="bubble good">
+          <div class="bubble-label">OK例</div>
+          感想があればぜひコメントで教えてください😊
+        </div>
+      </div>
+
+      <p class="extra-note">
+        <strong>💡 ポイント:</strong>一度くらいのお声がけならOK。ただし「絶対にコメントして」「コメントしないと損」のような強引な誘導や、毎回しつこくお願いするのはNGです。
+      </p>
+    </div>
+
+    <!-- ④ DM -->
+    <div class="diagram-card">
+      <div class="diagram-card-header">
+        <div class="diagram-number">4</div>
+        <h3 class="diagram-card-title">過度なDM(メッセージ)を送らない</h3>
+      </div>
+
+      <div class="dm-diagram">
+        <div class="dm-sender">📨</div>
+        <div class="dm-arrows">
+          <span>➤</span>
+          <span>➤</span>
+          <span>➤</span>
+        </div>
+        <div class="dm-receivers">
+          <div class="dm-receiver">👤</div>
+          <div class="dm-receiver">👤</div>
+          <div class="dm-receiver">👤</div>
+          <div class="dm-receiver">👤</div>
+          <div class="dm-receiver">👤</div>
+          <div class="dm-receiver">👤</div>
+        </div>
+      </div>
+      <div style="text-align:center; margin:8px 0 4px 0;">
+        <span class="dm-spam-label">スパム判定</span>
+      </div>
+
+      <p class="extra-note">
+        <strong>💡 ポイント:</strong>知らない人にいきなりDMを連発、特に同じ内容を何人にも送るのはNG。営業や勧誘DMはInstagramが特に厳しくチェックしています。やり取りを重ねた相手と、少しずつコミュニケーションを取りましょう。
+      </p>
+    </div>
+
+  </div>
+
+  <div class="closing-message">
+    <div class="closing-icon">✨</div>
+    <p class="closing-main">
+      信頼が、いちばんの財産。
+    </p>
+    <p class="closing-sub">
+      フォロワーさんからも、<br>
+      Instagramからも信頼される<br>
+      <span class="closing-highlight">クリーンな発信者</span>を目指しましょう。
+    </p>
+  </div>
+
+</div>
+
+</body>
+</html>
